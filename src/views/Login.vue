@@ -117,9 +117,11 @@
   </div>
 </template>
 
+```vue
 <script setup>
 import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
+import axios from 'axios'
 
 const emit = defineEmits(['login-success'])
 const router = useRouter()
@@ -153,7 +155,8 @@ const changeRoleContext = (role) => {
 
 const validateLoginInputField = () => {
   if (formLogin.value.trim().length > 0 && formLogin.value.trim().length < 4) {
-    loginInputError.value = 'Identifikator kamida 4 ta belgidan iborat bo\'lishi shart!'
+    loginInputError.value =
+      "Identifikator kamida 4 ta belgidan iborat bo'lishi shart!"
   } else {
     loginInputError.value = ''
   }
@@ -161,22 +164,28 @@ const validateLoginInputField = () => {
 
 const validatePasswordInputField = () => {
   if (formPassword.value.length > 0 && formPassword.value.length < 6) {
-    passwordInputError.value = 'Xavfsizlik paroli kamida 6 ta belgidan iborat bo\'lishi shart!'
+    passwordInputError.value =
+      "Xavfsizlik paroli kamida 6 ta belgidan iborat bo'lishi shart!"
   } else {
     passwordInputError.value = ''
   }
 }
 
 const triggerPasswordRecovery = () => {
-  alert("Parolni tiklash uchun maktabingiz administratoriga yoki sinf rahbaringizga murojaat qiling.")
+  alert(
+    "Parolni tiklash uchun maktabingiz administratoriga yoki sinf rahbaringizga murojaat qiling."
+  )
 }
 
-const processAuthentication = () => {
+const processAuthentication = async () => {
   authGlobalError.value = ''
-  
+
   const correctSum = captchaNum1.value + captchaNum2.value
-  if (userCaptchaAnswer.value !== correctSum) {
-    authGlobalError.value = "Kiritilgan captcha javobi noto'g'ri. Iltimos, qaytadan hisoblang."
+
+  if (Number(userCaptchaAnswer.value) !== correctSum) {
+    authGlobalError.value =
+      "Kiritilgan captcha javobi noto'g'ri. Iltimos, qaytadan hisoblang."
+
     generateFreshCaptcha()
     userCaptchaAnswer.value = null
     return
@@ -184,38 +193,56 @@ const processAuthentication = () => {
 
   authLoading.value = true
 
-  setTimeout(() => {
-    if (formLogin.value && formPassword.value) {
-      // Mantiq shu yerda qo'shildi:
-      localStorage.setItem('user_login', formLogin.value)
-      
-      localStorage.setItem('kundalik_token', 'SECURE_JWT_COMPLIANT_TOKEN_VALID_2026')
-      localStorage.setItem('user_role', activeRoleTab.value)
-      localStorage.setItem('session_start', Date.now().toString())
-      
-      if (rememberMeCheckbox.value) {
-        localStorage.setItem('saved_login_hint', formLogin.value)
-      }
+  try {
+    const response = await axios.get(
+      'https://6a2f8b22c9776ca6c0c5d4d9.mockapi.io/users/user'
+    )
 
-      emit('login-success')
-      router.push('/')
-    } else {
-      authGlobalError.value = "Tizimga kirish imkonsiz. Login yoki parol formati noto'g'ri."
-      authLoading.value = false
+    const user = response.data.find(
+      (item) =>
+        item.login === formLogin.value &&
+        item.password === formPassword.value
+    )
+
+    if (!user) {
+      authGlobalError.value = "Login yoki parol noto'g'ri."
       generateFreshCaptcha()
+      return
     }
-  }, 1200)
+
+    localStorage.setItem('user_login', user.login)
+    localStorage.setItem('user_data', JSON.stringify(user))
+    localStorage.setItem('kundalik_token', `token_${user.id}`)
+    localStorage.setItem('user_role', activeRoleTab.value)
+    localStorage.setItem('session_start', Date.now().toString())
+
+    if (rememberMeCheckbox.value) {
+      localStorage.setItem('saved_login_hint', user.login)
+    }
+
+    emit('login-success')
+    router.push('/')
+  } catch (error) {
+    console.error(error)
+    authGlobalError.value = "Server bilan bog'lanib bo'lmadi."
+  } finally {
+    authLoading.value = false
+  }
 }
 
 onMounted(() => {
   generateFreshCaptcha()
+
   const hint = localStorage.getItem('saved_login_hint')
+
   if (hint) {
     formLogin.value = hint
     rememberMeCheckbox.value = true
   }
 })
 </script>
+```
+
 
 <style scoped>
 .login-gate-container { display: flex; align-items: center; justify-content: center; min-height: 100vh; background: linear-gradient(135deg, #090d16 0%, #111827 100%); padding: 24px; position: relative; overflow: hidden; font-family: 'Inter', sans-serif; }
