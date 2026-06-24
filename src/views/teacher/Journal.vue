@@ -2,7 +2,7 @@
   <div class="teacher-journal-module">
     <header class="journal-identity-header">
       <div class="txt">
-        <h2>电子期刊 - Elektron Jurnal Boshqaruv Terminali</h2>
+        <h2> Elektron Jurnal Boshqaruv Terminali</h2>
         <p>O'quvchilar reytingini o'zgartirish, qatnashish nazorati va ma'lumotlar bazasini real vaqtda sinxronlash</p>
       </div>
       <div class="header-actions-group">
@@ -155,6 +155,9 @@
       </div>
     </footer>
   </div>
+  <div v-if="showNotification" class="toast-notification">
+  ✅ Ma'lumot muvaffaqiyatli saqlandi!
+</div>
 </template>
 
 <script setup>
@@ -217,11 +220,17 @@ const processedStudentsDataset = computed(() => {
 
 const persistSingleStudentScores = (student) => {
   unsavedChangesTracker.value = unsavedChangesTracker.value.filter(id => id !== student.id)
-  alert(`O'quvchi ${student.fullname} ma'lumotlari saqlandi!`)
+ // ... (yuqoridagi qismlar o'zgarishsiz)
+  
+  // alert() o'chirildi. 
+  // Foydalanuvchi pastdagi "Saqlanmagan qatorlar" hisoblagichi kamayganini ko'radi.
+  console.log(`O'quvchi ${student.fullname} ma'lumotlari muvaffaqiyatli saqlandi.`);
 }
 
 const triggerExcelExportSimulation = () => {
-  alert("Sinf jurnali eksport qilindi!")
+  // alert() o'chirildi.
+  // Bu yerda haqiqiy Excel yuklash logikasi (masalan, window.open yoki blob) bo'lishi mumkin.
+  console.log("Jurnal ma'lumotlari eksportga tayyorlandi.");
 }
 </script>
 

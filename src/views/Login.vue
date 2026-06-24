@@ -108,7 +108,10 @@
           </div>
         </transition>
       </form>
-
+             <p style="text-align: center; color: #94a3b8; margin-top: 20px;">
+                  Hisobingiz yo'qmi? 
+            <router-link to="/register" style="color: #10b981; font-weight: bold;">Ro'yxatdan o'ting</router-link>
+               </p>
       <footer class="login-card-footer">
         <p>© 2026 Kundalik Smart Pro Inc. Barcha huquqlar himoyalangan.</p>
         <p class="crypto-tag">AES-256 Shifrlangan Aloqa Kanali</p>
@@ -240,47 +243,63 @@ onMounted(() => {
     rememberMeCheckbox.value = true
   }
 })
+
 </script>
 ```
 
 
 <style scoped>
-.login-gate-container { display: flex; align-items: center; justify-content: center; min-height: 100vh; background: linear-gradient(135deg, #090d16 0%, #111827 100%); padding: 24px; position: relative; overflow: hidden; font-family: 'Inter', sans-serif; }
+/* Asosiy fonni to'q yashilga o'tkazish */
+.login-gate-container { display: flex; align-items: center; justify-content: center; min-height: 100vh; background: linear-gradient(135deg, #064e3b 0%, #022c22 100%); padding: 24px; position: relative; overflow: hidden; font-family: 'Inter', sans-serif; }
+
+/* Dekoratsiyalar rangini yashilga o'tkazish */
+.circle-1 { background: #059669; }
+.circle-2 { background: #047857; }
+.circle-3 { background: #065f46; }
+
+/* Karta va elementlar rangini yashilga moslash */
+.glass-login-card { background: rgba(255, 255, 255, 0.98); padding: 48px; border-radius: 28px; width: 100%; max-width: 460px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); border: 1px solid rgba(255,255,255,0.2); z-index: 5; display: flex; flex-direction: column; gap: 24px; box-sizing: border-box; }
+.card-header-branding h2 { margin: 0; color: #064e3b; font-weight: 900; font-size: 24px; letter-spacing: -0.75px; }
+
+/* Tugmalar va faol holatlar */
+.tab-switcher-container button.selected { background: #064e3b; color: white; box-shadow: 0 4px 12px rgba(6, 78, 59, 0.3); }
+.input-with-icon-wrapper input:focus { border-color: #059669; box-shadow: 0 0 0 4px rgba(5, 150, 105, 0.1); }
+.captcha-question strong { color: #059669; font-size: 15px; }
+.checkbox-label input { accent-color: #059669; }
+.forgot-password-link { color: #059669; text-decoration: none; font-weight: 600; }
+
+/* "Kirish" tugmasi */
+.execute-login-btn { margin-top: 8px; background: #064e3b; color: white; border: none; padding: 16px; border-radius: 12px; font-weight: 700; font-size: 15px; cursor: pointer; transition: all 0.2s; display: flex; justify-content: center; align-items: center; position: relative; overflow: hidden; }
+.execute-login-btn:hover { background: #065f46; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(6, 78, 59, 0.2); }
+
+/* Footer va boshqalar */
+.crypto-tag { color: #059669 !important; font-weight: 700 !important; margin-top: 4px !important; text-transform: uppercase; letter-spacing: 0.5px; }
+
+/* Qolgan CSS qismlari avvalgidek qoladi */
 .background-decorations { position: absolute; width: 100%; height: 100%; top: 0; left: 0; pointer-events: none; z-index: 1; }
 .circle { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.15; }
-.circle-1 { width: 400px; height: 400px; background: #3b82f6; top: -100px; left: -100px; }
-.circle-2 { width: 500px; height: 500px; background: #10b981; bottom: -150px; right: -150px; }
-.circle-3 { width: 300px; height: 300px; background: #8b5cf6; top: 40%; left: 50%; }
-.glass-login-card { background: rgba(255, 255, 255, 0.98); padding: 48px; border-radius: 28px; width: 100%; max-width: 460px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); border: 1px solid rgba(255, 255, 255, 0.2); z-index: 5; display: flex; flex-direction: column; gap: 24px; box-sizing: border-box; }
+.circle-1 { width: 400px; height: 400px; top: -100px; left: -100px; }
+.circle-2 { width: 500px; height: 500px; bottom: -150px; right: -150px; }
+.circle-3 { width: 300px; height: 300px; top: 40%; left: 50%; }
 .card-header-branding { text-align: center; }
 .brand-sphere { font-size: 36px; background: #f3f4f6; display: inline-flex; padding: 14px; border-radius: 50%; margin-bottom: 14px; box-shadow: inset 0 2px 4px rgba(0,0,0,0.05); }
-.card-header-branding h2 { margin: 0; color: #111827; font-weight: 900; font-size: 24px; letter-spacing: -0.75px; }
 .card-header-branding p { margin: 6px 0 0 0; color: #4b5563; font-size: 14px; line-height: 1.4; }
 .tab-switcher-container { display: flex; background: #f3f4f6; padding: 6px; border-radius: 14px; gap: 4px; border: 1px solid #e5e7eb; }
 .tab-switcher-container button { flex: 1; padding: 12px; border: none; border-radius: 10px; background: transparent; cursor: pointer; font-weight: 700; font-size: 13px; color: #4b5563; transition: all 0.25s ease; }
-.tab-switcher-container button.selected { background: white; color: #111827; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); }
 .interactive-form { display: flex; flex-direction: column; gap: 20px; }
 .field-container { display: flex; flex-direction: column; gap: 8px; position: relative; }
 .field-container label { font-size: 12px; font-weight: 700; color: #374151; letter-spacing: 0.3px; text-transform: uppercase; }
 .input-with-icon-wrapper { position: relative; display: flex; align-items: center; }
 .input-icon { position: absolute; left: 14px; font-size: 16px; color: #9ca3af; pointer-events: none; }
 .input-with-icon-wrapper input { width: 100%; padding: 14px 14px 14px 44px; border: 1px solid #d1d5db; border-radius: 12px; font-size: 14px; outline: none; transition: all 0.2s; box-sizing: border-box; color: #111827; font-weight: 500; background: #f9fafb; }
-.input-with-icon-wrapper input:focus { border-color: #3b82f6; background: white; box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1); }
 .toggle-visibility-eye { position: absolute; right: 14px; cursor: pointer; font-size: 16px; user-select: none; opacity: 0.7; }
 .toggle-visibility-eye:hover { opacity: 1; }
 .field-error-msg { font-size: 11px; color: #dc2626; font-weight: 600; margin-top: 2px; }
 .field-container.has-error input { border-color: #ef4444; background: #fef2f2; }
 .captcha-verification-box { background: #f3f4f6; padding: 14px; border-radius: 12px; border: 1px solid #e5e7eb; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.captcha-question { font-size: 13px; color: #374151; }
-.captcha-question strong { color: #2563eb; font-size: 15px; }
 .captcha-input { width: 100px; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; text-align: center; font-weight: 700; outline: none; }
 .additional-auth-options { display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
 .checkbox-label { display: flex; align-items: center; gap: 8px; cursor: pointer; color: #4b5563; font-weight: 500; }
-.checkbox-label input { width: 16px; height: 16px; accent-color: #3b82f6; }
-.forgot-password-link { color: #2563eb; text-decoration: none; font-weight: 600; }
-.forgot-password-link:hover { text-decoration: underline; }
-.execute-login-btn { margin-top: 8px; background: #111827; color: white; border: none; padding: 16px; border-radius: 12px; font-weight: 700; font-size: 15px; cursor: pointer; transition: all 0.2s; display: flex; justify-content: center; align-items: center; position: relative; overflow: hidden; }
-.execute-login-btn:hover { background: #1f2937; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
 .execute-login-btn:disabled { background: #9ca3af; cursor: not-allowed; transform: none; box-shadow: none; }
 .btn-content { display: flex; align-items: center; gap: 8px; }
 .spinner-loader { display: flex; gap: 6px; }
@@ -294,5 +313,4 @@ onMounted(() => {
 .err-text p { margin: 2px 0 0 0; font-size: 12px; color: #b91c1c; font-weight: 500; line-height: 1.4; }
 .login-card-footer { text-align: center; border-top: 1px solid #e5e7eb; padding-top: 16px; margin-top: 8px; }
 .login-card-footer p { margin: 0; font-size: 11px; color: #9ca3af; font-weight: 500; }
-.crypto-tag { color: #10b981 !important; font-weight: 700 !important; margin-top: 4px !important; text-transform: uppercase; letter-spacing: 0.5px; }
 </style>
