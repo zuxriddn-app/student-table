@@ -82,6 +82,19 @@ const calculateOverallMean = () => {
 </script>
 
 <style scoped>
+
+.grades-architecture-view { 
+  display: flex; flex-direction: column; gap: 20px; padding: 20px;  background-color: #064e3b; border-radius: 20px;}
+.section-identity-bar h2 { margin: 0; color: #ffffff !important; font-size: 22px; font-weight: 800; }
+.section-identity-bar p { margin: 4px 0 0 0; color: #d1d5db !important; font-size: 14px; }
+.grades-table-card { background: #065f46 !important; border: 1px solid #10b981 !important; border-radius: 16px; overflow: hidden; }
+.data-matrix-table th { background: #064e3b !important; padding: 16px 20px; color: #ffffff !important; font-size: 13px; font-weight: 700; border-bottom: 1px solid #10b981; }
+.data-matrix-table td { padding: 16px 20px; border-bottom: 1px solid #065f46; color: #ffffff !important; font-size: 14px; }
+.subject-title { font-weight: 700; color: #ffffff !important; }
+.score-text { color: #60a5fa !important; font-size: 15px; font-weight: 700; }
+.status-badge.stable { background: #065f46; color: #34d399; border: 1px solid #34d399; }
+.status-badge.check { background: #065f46; color: #fbbf24; border: 1px solid #fbbf24; }
+.stat-card { background: #064e3b; color: white; padding: 12px 20px; border-radius: 12px; border: 1px solid #10b981; }
 .grades-architecture-view { display: flex; flex-direction: column; gap: 20px; padding: 20px; }
 .section-identity-bar h2 { margin: 0; color: #0f172a; font-size: 22px; font-weight: 800; }
 .section-identity-bar p { margin: 4px 0 0 0; color: #64748b; font-size: 14px; }

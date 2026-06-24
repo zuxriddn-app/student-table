@@ -65,23 +65,44 @@ onMounted(() => {
 </script>
 
 <style scoped>
-.tasks-system-view { display: flex; flex-direction: column; gap: 24px; padding: 20px; }
+/* Asosiy fonni to'q yashil qilish */
+.tasks-system-view { 
+  display: flex; flex-direction: column; gap: 24px; padding: 20px; 
+  background: #064e3b; border-radius: 20px; color: white;
+}
+
 .tasks-header-wrapper { display: flex; justify-content: space-between; align-items: center; }
-.tasks-header-wrapper h2 { margin: 0; color: #0f172a; font-weight: 800; }
-.stats-counter { background: #3b82f6; color: white; padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 700; }
+.tasks-header-wrapper h2 { margin: 0; color: #ffffff !important; font-weight: 800; }
+
+/* Hisoblagich (Counter) */
+.stats-counter { background: #10b981; color: white; padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 700; }
+
 .tasks-stack-layout { display: flex; flex-direction: column; gap: 12px; }
-.task-node-card { background: white; padding: 18px; border-radius: 14px; border: 1px solid #e2e8f0; display: flex; align-items: flex-start; gap: 16px; box-shadow: 0 4px 6px rgba(0,0,0,0.01); border-left: 4px solid #94a3b8; transition: all 0.2s; }
-.task-node-card.finished { border-left-color: #10b981; background: #f8fafc; }
-.action-check-box { cursor: pointer; margin-top: 2px; }
-.indicator { width: 22px; height: 22px; border: 2px solid #cbd5e1; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-weight: 900; color: #10b981; font-size: 12px; }
-.task-node-card.finished .indicator { border-color: #10b981; background: #e0fdf4; }
+
+/* Vazifa kartasi */
+.task-node-card { 
+  background: #065f46; padding: 18px; border-radius: 14px; border: 1px solid #10b981; 
+  display: flex; align-items: flex-start; gap: 16px; transition: all 0.2s; 
+}
+.task-node-card.finished { border-left-color: #34d399; background: #059669; }
+
+/* Checkbox */
+.indicator { width: 22px; height: 22px; border: 2px solid #34d399; border-radius: 6px; display: flex; align-items: center; justify-content: center; color: #ffffff; }
+.task-node-card.finished .indicator { border-color: #34d399; background: #10b981; }
+
 .content-segment { display: flex; flex-direction: column; gap: 6px; flex: 1; }
-.meta-row { display: flex; justify-content: space-between; }
-.subject-pill { font-size: 11px; font-weight: 700; background: #eff6ff; color: #1e40af; padding: 2px 8px; border-radius: 6px; }
-.body-text { margin: 0; font-size: 14px; color: #1e293b; font-weight: 600; }
-.task-node-card.finished .body-text { text-decoration: line-through; color: #94a3b8; }
+
+/* Badge ranglari */
+.subject-pill { 
+  font-size: 11px; font-weight: 700; background: #064e3b; 
+  color: #a7f3d0; padding: 2px 8px; border-radius: 6px; 
+}
+.body-text { margin: 0; font-size: 14px; color: #ffffff; font-weight: 600; }
+.task-node-card.finished .body-text { text-decoration: line-through; color: #9ca3af; }
+
+/* Ustuvorlik ranglari */
 .priority-badge { font-size: 10px; font-weight: 700; text-transform: uppercase; margin-top: 4px; }
-.high { color: #ef4444; }
-.medium { color: #f59e0b; }
-.low { color: #10b981; }
+.high { color: #f87171; }    /* Ochiqroq qizil */
+.medium { color: #fbbf24; }  /* Ochiqroq sariq */
+.low { color: #34d399; }     /* Ochiqroq yashil */
 </style>

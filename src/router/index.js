@@ -7,17 +7,67 @@ import Schedule from '../views/Schedule.vue'
 import Tasks from '../views/Tasks.vue'
 import Journal from '../views/teacher/Journal.vue'
 import AssignTask from '../views/teacher/AssignTask.vue'
+import Register from '../views/Register.vue'
 
 const routes = [
-  { path: '/login', name: 'Login', component: Login, meta: { requiresAuth: false, title: 'Tizimga kirish', permissions: ['guest', 'student', 'teacher'] } },
-  { path: '/', name: 'Dashboard', component: Dashboard, meta: { requiresAuth: true, title: 'Boshqaruv Paneli', permissions: ['student', 'teacher', 'admin'] } },
-  { path: '/grades', name: 'Grades', component: Grades, meta: { requiresAuth: true, title: 'Baholar', permissions: ['student'] } },
-  { path: '/schedule', name: 'Schedule', component: Schedule, meta: { requiresAuth: true, title: 'Jadval', permissions: ['student'] } },
-  { path: '/tasks', name: 'Tasks', component: Tasks, meta: { requiresAuth: true, title: 'Vazifalar', permissions: ['student'] } },
-  { path: '/messages', name: 'Messages', component: Messages, meta: { requiresAuth: true, title: 'Xabarlar', permissions: ['student', 'teacher'] } },
-  { path: '/teacher/journal', name: 'TeacherJournal', component: Journal, meta: { requiresAuth: true, title: 'Jurnal', permissions: ['teacher'] } },
-  { path: '/teacher/assign-task', name: 'AssignTask', component: AssignTask, meta: { requiresAuth: true, title: 'Vazifa berish', permissions: ['teacher'] } },
-  { path: '/:pathMatch(.*)*', redirect: '/' }
+  { 
+    path: '/register', 
+    name: 'Register', 
+    component: Register, 
+    meta: { requiresAuth: false, title: "Ro'yxatdan o'tish", permissions: ['guest'] } 
+  },
+  { 
+    path: '/login', 
+    name: 'Login', 
+    component: Login, 
+    meta: { requiresAuth: false, title: 'Tizimga kirish', permissions: ['guest', 'student', 'teacher'] } 
+  },
+  { 
+    path: '/', 
+    name: 'Dashboard', 
+    component: Dashboard, 
+    meta: { requiresAuth: true, title: 'Boshqaruv Paneli', permissions: ['student', 'teacher', 'admin'] } 
+  },
+  { 
+    path: '/grades', 
+    name: 'Grades', 
+    component: Grades, 
+    meta: { requiresAuth: true, title: 'Baholar', permissions: ['student'] } 
+  },
+  { 
+    path: '/schedule', 
+    name: 'Schedule', 
+    component: Schedule, 
+    meta: { requiresAuth: true, title: 'Jadval', permissions: ['student'] } 
+  },
+  { 
+    path: '/tasks', 
+    name: 'Tasks', 
+    component: Tasks, 
+    meta: { requiresAuth: true, title: 'Vazifalar', permissions: ['student'] } 
+  },
+  { 
+    path: '/messages', 
+    name: 'Messages', 
+    component: Messages, 
+    meta: { requiresAuth: true, title: 'Xabarlar', permissions: ['student', 'teacher'] } 
+  },
+  { 
+    path: '/teacher/journal', 
+    name: 'TeacherJournal', 
+    component: Journal, 
+    meta: { requiresAuth: true, title: 'Jurnal', permissions: ['teacher'] } 
+  },
+  { 
+    path: '/teacher/assign-task', 
+    name: 'AssignTask', 
+    component: AssignTask, 
+    meta: { requiresAuth: true, title: 'Vazifa berish', permissions: ['teacher'] } 
+  },
+  { 
+    path: '/:pathMatch(.*)*', 
+    redirect: '/' 
+  }
 ]
 
 const router = createRouter({
@@ -27,25 +77,32 @@ const router = createRouter({
 
 router.beforeEach((to, from, next) => {
   const token = localStorage.getItem('kundalik_token')
-  const userRole = localStorage.getItem('user_role') || 'guest'
+  let userRole = localStorage.getItem('user_role') // 'guest' deb default bermaymiz
   
-  // 1. Sahifa nomi
   document.title = to.meta.title || 'Kundalik Smart Pro'
 
-  // 2. Himoyalangan sahifa va token yo'qligi
+  // Agar login bo'lmagan bo'lsa va sahifa auth talab qilsa -> Login'ga
   if (to.meta.requiresAuth && !token) {
     return next('/login')
   }
 
-  // 3. Login bo'lgan holda login sahifasiga kirish
+  // Agar login bo'lgan bo'lsa va login sahifasiga kirmoqchi bo'lsa -> Dashboard'ga
   if (to.name === 'Login' && token) {
     return next('/')
   }
 
-  // 4. Ruxsatlarni tekshirish (permissions massivi bo'yicha)
-  if (to.meta.permissions && !to.meta.permissions.includes(userRole)) {
-    console.error(`Ruxsat rad etildi: ${userRole} ushbu sahifaga kira olmaydi.`)
-    return next('/') // Ruxsat bo'lmasa asosiy sahifaga qaytarish
+  // Ruxsatlarni tekshirish (faqat token bo'lsa)
+  if (to.meta.permissions && token) {
+    // Agar userRole hali yuklanmagan bo'lsa, xatolik chiqarmaslik uchun
+    if (!userRole) {
+      // Token bor lekin role yo'q bo'lsa, xavfsizlik uchun login'ga qaytaramiz
+      return next('/login')
+    }
+    
+    if (!to.meta.permissions.includes(userRole)) {
+      console.warn(`Ruxsat rad etildi: ${userRole} ushbu sahifaga kira olmaydi.`)
+      return next('/') 
+    }
   }
 
   next()

@@ -74,30 +74,48 @@ const dispatchMessage = () => {
 </script>
 
 <style scoped>
-.chat-system-architecture { background: white; border-radius: 16px; border: 1px solid #e2e8f0; height: calc(100vh - 120px); overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.02); }
+/* Asosiy fon va umumiy ranglar */
+.chat-system-architecture { 
+  background: #064e3b !important; /* To'q yashil fon */
+  border: 1px solid #065f46 !important; 
+  border-radius: 16px; 
+  height: calc(100vh - 120px); 
+  overflow: hidden; 
+}
+
 .split-layout-container { display: grid; grid-template-columns: 320px 1fr; height: 100%; }
-.contacts-sidebar-panel { background: #f8fafc; border-right: 1px solid #e2e8f0; display: flex; flex-direction: column; }
-.search-box-wrapper { padding: 16px; border-bottom: 1px solid #e2e8f0; }
-.search-box-wrapper input { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13px; outline: none; box-sizing: border-box; }
-.contacts-stack { flex: 1; overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 4px; }
-.contact-card-node { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 10px; cursor: pointer; transition: background 0.2s; }
-.contact-card-node:hover { background: #cbd5e1; }
-.contact-card-node.active { background: #e2e8f0; }
-.node-avatar { font-size: 20px; background: white; padding: 8px; border-radius: 50%; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
-.node-details h4 { margin: 0; font-size: 13px; color: #0f172a; }
-.node-details p { margin: 2px 0 0 0; font-size: 11px; color: #64748b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 180px; }
-.chat-messaging-engine { display: flex; flex-direction: column; background: #fff; }
-.engine-header { padding: 16px 20px; border-bottom: 1px solid #e2e8f0; background: #fff; }
-.engine-header h4 { margin: 0; font-size: 14px; color: #0f172a; }
-.engine-header p { margin: 2px 0 0 0; font-size: 11px; color: #10b981; font-weight: 600; }
-.dialogue-scroll-viewport { flex: 1; padding: 24px; background: #f1f5f9; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
-.message-wrapper-bubble { display: flex; justify-content: flex-start; }
-.message-wrapper-bubble.align-right { justify-content: flex-end; }
-.message-body-bubble { max-width: 60%; background: white; padding: 12px 16px; border-radius: 14px; box-shadow: 0 2px 4px rgba(0,0,0,0.02); display: flex; flex-direction: column; gap: 4px; }
-.message-wrapper-bubble.align-right .message-body-bubble { background: #1e293b; color: white; }
-.message-body-bubble p { margin: 0; font-size: 13px; line-height: 1.5; }
-.message-body-bubble .timestamp { font-size: 9px; opacity: 0.6; text-align: right; }
-.messaging-input-footer-form { padding: 16px; background: white; border-top: 1px solid #e2e8f0; display: flex; gap: 12px; }
-.messaging-input-footer-form input { flex: 1; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; outline: none; }
-.messaging-input-footer-form button { background: #1e293b; color: white; border: none; padding: 0 20px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 13px; }
+
+/* Sidebar (Kontaktlar) */
+.contacts-sidebar-panel { background: #065f46 !important; border-right: 1px solid #10b981; display: flex; flex-direction: column; }
+.search-box-wrapper { padding: 16px; border-bottom: 1px solid #10b981; }
+.search-box-wrapper input { 
+  width: 100%; padding: 10px 12px; background: #064e3b; border: 1px solid #10b981; 
+  border-radius: 8px; font-size: 13px; outline: none; color: white; 
+}
+.contact-card-node { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 10px; cursor: pointer; color: white; }
+.contact-card-node:hover { background: #059669; }
+.contact-card-node.active { background: #10b981; }
+.node-avatar { font-size: 20px; background: #064e3b; padding: 8px; border-radius: 50%; }
+.node-details h4 { color: white !important; }
+.node-details p { color: #d1fae5 !important; }
+
+/* Chat oynasi */
+.chat-messaging-engine { display: flex; flex-direction: column; background: #064e3b; }
+.engine-header { padding: 16px 20px; border-bottom: 1px solid #10b981; background: #065f46; }
+.engine-header h4 { color: white !important; }
+.engine-header p { color: #34d399 !important; }
+
+/* Xabarlar oynasi */
+.dialogue-scroll-viewport { flex: 1; padding: 24px; background: #064e3b; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
+.message-body-bubble { max-width: 60%; background: #065f46; padding: 12px 16px; border-radius: 14px; color: white; }
+.message-wrapper-bubble.align-right .message-body-bubble { background: #10b981; color: white; }
+.message-body-bubble .timestamp { color: #a7f3d0; }
+
+/* Yuborish qismi */
+.messaging-input-footer-form { padding: 16px; background: #065f46; border-top: 1px solid #10b981; display: flex; gap: 12px; }
+.messaging-input-footer-form input { 
+  flex: 1; padding: 12px; background: #064e3b; border: 1px solid #10b981; 
+  border-radius: 8px; font-size: 14px; color: white; outline: none; 
+}
+.messaging-input-footer-form button { background: #10b981; color: white; border: none; padding: 0 20px; border-radius: 8px; font-weight: 700; cursor: pointer; }
 </style>

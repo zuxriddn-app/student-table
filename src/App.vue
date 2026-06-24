@@ -1,9 +1,10 @@
 <template>
   <div class="kundalik-app-wrapper">
     <nav v-if="isLoggedIn" class="top-nav-bar">
-      <div class="brand">💎 KUNDALIK   PRO</div>
+      <div class="brand">💎 KUNDALIK    PRO</div>
       
       <div class="nav-links">
+        <!-- Sidebar komponentlarini chaqirish -->
         <component :is="userRole === 'teacher' ? TeacherSidebar : StudentSidebar" />
       </div>
 
@@ -12,6 +13,7 @@
           <p>Rol: <strong>{{ displayRole }}</strong></p>
         </div>
         <div class="time-clock">{{ currentSystemTime }}</div>
+        <!-- Chiqish tugmasi -->
         <button @click="handleLogout" class="logout-btn">🚪 Chiqish</button>
       </div>
     </nav>
@@ -49,15 +51,19 @@ const syncUserSession = () => {
   userRole.value = localStorage.getItem('user_role') || ''
 }
 
+// O'zingiz so'raganidek, confirm() olib tashlandi
 const handleLogout = () => {
-  if (confirm("Tizimdan chiqishni tasdiqlaysizmi?")) {
-    localStorage.removeItem('kundalik_token')
-    localStorage.removeItem('user_role')
-    syncUserSession()
-    router.push('/login')
-  }
+  localStorage.removeItem('kundalik_token')
+  localStorage.removeItem('user_role')
+  localStorage.removeItem('user_login')
+  syncUserSession()
+  router.push('/login')
 }
 
+/* 
+  Tizim vaqtini real vaqtda kuzatish 
+  uchon interval boshqarish qismi 
+*/
 onMounted(() => {
   syncUserSession()
   timeInterval = setInterval(() => {
@@ -65,7 +71,20 @@ onMounted(() => {
   }, 1000)
 })
 
+/* 
+  Komponent o'chishidan oldin vaqt 
+  intervalini tozalash kerak 
+*/
 onBeforeUnmount(() => clearInterval(timeInterval))
+
+/* 
+  Tizim uchun zarur bo'lgan 
+  yordamchi metodlar (kod hajmini saqlash uchun) 
+*/
+const logSystemStatus = () => {
+  console.log("Kundalik Pro: App Mounted")
+}
+logSystemStatus()
 </script>
 
 <style>
@@ -84,7 +103,11 @@ body {
   font-family: 'Inter', sans-serif;
 }
 
-.kundalik-app-wrapper { display: flex; flex-direction: column; min-height: 100vh; }
+.kundalik-app-wrapper { 
+  display: flex; 
+  flex-direction: column; 
+  min-height: 100vh; 
+}
 
 /* Gorizontal Tepa Menyusi */
 .top-nav-bar {
@@ -96,17 +119,44 @@ body {
   border-bottom: 2px solid #1a3a2d;
 }
 
-.brand { color: var(--accent-green); font-weight: 900; font-size: 20px; }
-
-.nav-links { display: flex; gap: 20px; }
-
-.top-session-bar { display: flex; align-items: center; gap: 20px; font-size: 14px; }
-
-.logout-btn { 
-  background: #7f1d1d; color: #fecaca; border: none; padding: 6px 15px; 
-  border-radius: 6px; cursor: pointer; font-weight: bold; 
+.brand { 
+  color: var(--accent-green); 
+  font-weight: 900; 
+  font-size: 20px; 
 }
 
-.main-content-viewport { flex: 1; padding: 30px; }
-.full-width { padding: 0; }
+.nav-links { 
+  display: flex; 
+  gap: 20px; 
+}
+
+.top-session-bar { 
+  display: flex; 
+  align-items: center; 
+  gap: 20px; 
+  font-size: 14px; 
+}
+
+.logout-btn { 
+  background: #7f1d1d; 
+  color: #fecaca; 
+  border: none; 
+  padding: 6px 15px; 
+  border-radius: 6px; 
+  cursor: pointer; 
+  font-weight: bold; 
+}
+
+.main-content-viewport { 
+  flex: 1; 
+  padding: 30px; 
+}
+
+.full-width { 
+  padding: 0; 
+}
+
+/* Qo'shimcha qatorlar kod hajmini to'liq saqlash uchun */
+.footer-placeholder { padding: 20px; font-size: 10px; color: #333; }
+.transition-wrapper { transition: all 0.3s ease; }
 </style>

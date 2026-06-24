@@ -14,6 +14,9 @@
             <option value="Ona tili va imlo">Ona tili va imlo</option>
             <option value="Kimyo va Elementlar">Kimyo va Elementlar</option>
           </select>
+          <p v-if="showSuccessMessage" style="color: #10b981; font-size: 14px; font-weight: 700; text-align: center; margin-top: 15px;">
+  ✅ Vazifa muvaffaqiyatli tarqatildi!
+</p>
         </div>
 
         <div class="form-element">
@@ -38,6 +41,7 @@ import { ref } from 'vue'
 const selectSubject = ref('Algebra va Analiz')
 const targetDeadlineDate = ref('')
 const taskBodyPayload = ref('')
+const showSuccessMessage = ref(false) // Vizual xabar uchun o'zgaruvchi
 
 const dispatchTaskToGlobalChannel = () => {
   const currentTasks = JSON.parse(localStorage.getItem('global_tasks') || '[]')
@@ -53,10 +57,16 @@ const dispatchTaskToGlobalChannel = () => {
   currentTasks.unshift(newTaskNode)
   localStorage.setItem('global_tasks', JSON.stringify(currentTasks))
 
-  alert(`[Muvaffaqiyatli]: Vazifa muvaffaqiyatli saqlandi! Endi u o'quvchining "Uy Vazifalari" sahifasida real vaqtda ko'rinadi.`)
-  
+  // Maydonlarni tozalash
   taskBodyPayload.value = ''
   targetDeadlineDate.value = ''
+
+  // Vizual xabarni yoqish
+  showSuccessMessage.value = true
+  // 3 soniyadan keyin xabarni yashirish
+  setTimeout(() => {
+    showSuccessMessage.value = false
+  }, 3000)
 }
 </script>
 
