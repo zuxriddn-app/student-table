@@ -8,14 +8,82 @@ import Tasks from '../views/Tasks.vue'
 import Journal from '../views/teacher/Journal.vue'
 import AssignTask from '../views/teacher/AssignTask.vue'
 import Register from '../views/Register.vue'
+import AdminDashboard from '../views/admin/Dashboard.vue'
+import Students from '../views/admin/Students.vue'
+import Teachers from '../views/admin/Teachers.vue'
+import Subjects from '../views/admin/Subjects.vue'
+import Classes from '../views/admin/Classes.vue'
+import AdminJournal from '../views/admin/Journal.vue'
+import Settings from '../views/admin/Settings.vue'
+
+
 
 const routes = [
+  {
+  path: '/admin',
+  name: 'AdminDashboard',
+  component: AdminDashboard,
+  meta: {
+    requiresAuth: true,
+    permissions: ['admin']
+  }
+},
+{
+  path: '/admin/students',
+  component: Students,
+  meta: {
+    requiresAuth: true,
+    permissions: ['admin']
+  }
+},
+{
+  path: '/admin/teachers',
+  component: Teachers,
+  meta: {
+    requiresAuth: true,
+    permissions: ['admin']
+  }
+},
+{
+  path: '/admin/subjects',
+  component: Subjects,
+  meta: {
+    requiresAuth: true,
+    permissions: ['admin']
+  }
+},
+{
+  path: '/admin/classes',
+  component: Classes,
+  meta: {
+    requiresAuth: true,
+    permissions: ['admin']
+  }
+},
+{
+  path: '/admin/journal',
+  component: AdminJournal,
+  meta: {
+    requiresAuth: true,
+    permissions: ['admin']
+  }
+},
+{
+  path: '/admin/settings',
+  component: Settings,
+  meta: {
+    requiresAuth: true,
+    permissions: ['admin']
+  }
+},
+  
   { 
     path: '/register', 
     name: 'Register', 
     component: Register, 
     meta: { requiresAuth: false, title: "Ro'yxatdan o'tish", permissions: ['guest'] } 
   },
+  
   { 
     path: '/login', 
     name: 'Login', 
@@ -75,37 +143,32 @@ const router = createRouter({
   routes
 })
 
-router.beforeEach((to, from, next) => {
+router.beforeEach((to, from) => {
   const token = localStorage.getItem('kundalik_token')
-  let userRole = localStorage.getItem('user_role') // 'guest' deb default bermaymiz
-  
+  const userRole = localStorage.getItem('user_role')
+
   document.title = to.meta.title || 'Kundalik Smart Pro'
 
-  // Agar login bo'lmagan bo'lsa va sahifa auth talab qilsa -> Login'ga
+  // Login bo'lmagan va auth talab qilinsa -> Login'ga
   if (to.meta.requiresAuth && !token) {
-    return next('/login')
+    return '/login'
   }
 
-  // Agar login bo'lgan bo'lsa va login sahifasiga kirmoqchi bo'lsa -> Dashboard'ga
+  // Login bo'lgan holda login sahifasiga kirmoqchi bo'lsa -> Dashboard'ga
   if (to.name === 'Login' && token) {
-    return next('/')
+    return '/'
   }
 
   // Ruxsatlarni tekshirish (faqat token bo'lsa)
   if (to.meta.permissions && token) {
-    // Agar userRole hali yuklanmagan bo'lsa, xatolik chiqarmaslik uchun
     if (!userRole) {
-      // Token bor lekin role yo'q bo'lsa, xavfsizlik uchun login'ga qaytaramiz
-      return next('/login')
+      return '/login'
     }
-    
     if (!to.meta.permissions.includes(userRole)) {
       console.warn(`Ruxsat rad etildi: ${userRole} ushbu sahifaga kira olmaydi.`)
-      return next('/') 
+      return '/'
     }
   }
-
-  next()
 })
 
 export default router

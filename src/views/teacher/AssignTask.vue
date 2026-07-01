@@ -8,26 +8,29 @@
     <div class="form-card-container">
       <form @submit.prevent="dispatchTaskToGlobalChannel">
         <div class="form-element">
-          <label>Fan Yo'nalishi</label>
+          <label>Fan Yo'nalishini tanlang</label>
           <select v-model="selectSubject" required>
+            <option value="" disabled>Fan yo'nalishini tanlang</option>
             <option value="Algebra va Analiz">Algebra va Analiz</option>
             <option value="Ona tili va imlo">Ona tili va imlo</option>
             <option value="Kimyo va Elementlar">Kimyo va Elementlar</option>
           </select>
-          <p v-if="showSuccessMessage" style="color: #10b981; font-size: 14px; font-weight: 700; text-align: center; margin-top: 15px;">
-  ✅ Vazifa muvaffaqiyatli tarqatildi!
-</p>
         </div>
 
         <div class="form-element">
           <label>Yakunlash muddati (Deadline)</label>
-          <input type="date" v-model="targetDeadlineDate" required />
+          <input type="date" v-model="targetDeadlineDate" :min="new Date().toISOString().split('T')[0]" required />
         </div>
 
         <div class="form-element">
           <label>Vazifaning batafsil bayoni va ko'rsatmalari</label>
           <textarea v-model="taskBodyPayload" rows="6" placeholder="Vazifa tafsilotlarini kiriting..." required></textarea>
         </div>
+
+        <p v-if="showSuccessMessage" class="success-message">
+          ✅ Vazifa muvaffaqiyatli tarqatildi!
+        </p>
+
 
         <button type="submit" class="execute-publish-btn">🚀 Tarqatish kanallariga yuborish</button>
       </form>
@@ -38,36 +41,39 @@
 <script setup>
 import { ref } from 'vue'
 
-const selectSubject = ref('Algebra va Analiz')
+const selectSubject = ref('')
 const targetDeadlineDate = ref('')
 const taskBodyPayload = ref('')
 const showSuccessMessage = ref(false) // Vizual xabar uchun o'zgaruvchi
 
 const dispatchTaskToGlobalChannel = () => {
-  const currentTasks = JSON.parse(localStorage.getItem('global_tasks') || '[]')
-  
-  const newTaskNode = {
-    id: Date.now(),
-    subject: selectSubject.value,
-    text: taskBodyPayload.value,
-    date: targetDeadlineDate.value,
-    status: false
+  try {
+    const currentTasks = JSON.parse(localStorage.getItem('global_tasks') || '[]')
+    
+    const newTaskNode = {
+      id: Date.now(),
+      subject: selectSubject.value,
+      text: taskBodyPayload.value,
+      date: targetDeadlineDate.value,
+      status: false
+    }
+
+    currentTasks.unshift(newTaskNode)
+    localStorage.setItem('global_tasks', JSON.stringify(currentTasks))
+
+    // Formani tozalash
+    taskBodyPayload.value = ''
+    targetDeadlineDate.value = ''
+    selectSubject.value = '' // Agar bo'sh variant qo'shsangiz
+
+    showSuccessMessage.value = true
+    setTimeout(() => { showSuccessMessage.value = false }, 3000)
+  } catch (error) {
+    console.error("Ma'lumotni saqlashda xatolik:", error)
+    alert("Vazifani saqlashda muammo yuz berdi!")
   }
-
-  currentTasks.unshift(newTaskNode)
-  localStorage.setItem('global_tasks', JSON.stringify(currentTasks))
-
-  // Maydonlarni tozalash
-  taskBodyPayload.value = ''
-  targetDeadlineDate.value = ''
-
-  // Vizual xabarni yoqish
-  showSuccessMessage.value = true
-  // 3 soniyadan keyin xabarni yashirish
-  setTimeout(() => {
-    showSuccessMessage.value = false
-  }, 3000)
 }
+
 </script>
 
 <style scoped>
@@ -81,4 +87,5 @@ const dispatchTaskToGlobalChannel = () => {
 .form-element select:focus, .form-element input:focus, .form-element textarea:focus { border-color: #3b82f6; background: white; }
 .execute-publish-btn { background: #1e293b; color: white; border: none; padding: 14px; border-radius: 10px; font-weight: 700; cursor: pointer; width: 100%; font-size: 14px; transition: background 0.2s; }
 .execute-publish-btn:hover { background: #334155; }
+.success-message { margin: 0; padding: 12px 0; text-align: center; font-weight: 700; color: #0f766e; }
 </style>
