@@ -55,6 +55,7 @@ import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import axios from 'axios'
 
+const LOCAL_REGISTERED_USERS_KEY = 'local_registered_users'
 const router = useRouter()
 const loading = ref(false)
 
@@ -70,13 +71,24 @@ const handleRegister = async () => {
   loading.value = true
   try {
     // Sizning MockAPI manzilingiz
-    await axios.post('https://6a2f8b22c9776ca6c0c5d4d9.mockapi.io/users/user', regForm.value)
+    await axios.post('https://6a2f8b22c9776ca6c0c5d4d9.mockapi.io/users', regForm.value)
     
     alert("Muvaffaqiyatli ro'yxatdan o'tdingiz! Endi tizimga kiring.")
     router.push('/login') // Ro'yxatdan o'tgach Login sahifasiga yuboramiz
   } catch (error) {
     console.error("Xatolik:", error)
-    alert("Ro'yxatdan o'tishda xatolik yuz berdi.")
+
+    // API ishlamasa, foydalanuvchini localStorage ga saqlaymiz
+    const savedUsers = JSON.parse(localStorage.getItem(LOCAL_REGISTERED_USERS_KEY) || '[]')
+    const newLocalUser = {
+      id: Date.now(),
+      ...regForm.value
+    }
+    savedUsers.push(newLocalUser)
+    localStorage.setItem(LOCAL_REGISTERED_USERS_KEY, JSON.stringify(savedUsers))
+
+    alert("Tarmoqga ulanishda muammo yuz berdi, lekin hisob mahalliy ravishda saqlandi. Endi tizimga kirishingiz mumkin.")
+    router.push('/login')
   } finally {
     loading.value = false
   }

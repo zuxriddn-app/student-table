@@ -37,6 +37,20 @@ const initializeDatabaseSeed = () => {
     ]
     localStorage.setItem('global_tasks', JSON.stringify(initialTasks))
   }
+
+  // Tizim foydalanuvchilari - doim mavjud bo'lishi kerak (merge qilish)
+  const systemUsers = [
+    { id: 999, firstName: 'Admin', lastName: 'Tizim', login: 'admin', password: 'admin123', role: 'admin' },
+    { id: 998, firstName: 'Malika', lastName: 'Olimova', login: 'teacher_malika', password: 'teacher123', role: 'teacher' },
+    { id: 997, firstName: 'Sardor', lastName: 'Rahimov', login: 'student_sardor', password: 'student123', role: 'student' }
+  ]
+  const existingUsers = JSON.parse(localStorage.getItem('local_registered_users') || '[]')
+  systemUsers.forEach(su => {
+    if (!existingUsers.find(u => u.login === su.login)) {
+      existingUsers.push(su)
+    }
+  })
+  localStorage.setItem('local_registered_users', JSON.stringify(existingUsers))
 }
 
 initializeDatabaseSeed()

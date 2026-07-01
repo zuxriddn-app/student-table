@@ -1,12 +1,19 @@
 <template>
   <div class="kundalik-app-wrapper">
     <nav v-if="isLoggedIn" class="top-nav-bar">
-      <div class="brand">💎 KUNDALIK    PRO</div>
+      <div class="brand">💎 KUNDALIK PRO</div>
       
       <div class="nav-links">
-        <!-- Sidebar komponentlarini chaqirish -->
-        <component :is="userRole === 'teacher' ? TeacherSidebar : StudentSidebar" />
-      </div>
+  <component
+    :is="
+      userRole === 'admin'
+        ? AdminSidebar
+        : userRole === 'teacher'
+        ? TeacherSidebar
+        : StudentSidebar
+    "
+  />
+</div>
 
       <div class="top-session-bar">
         <div class="session-info">
@@ -19,9 +26,9 @@
     </nav>
     
     <main class="main-content-viewport" :class="{ 'full-width': !isLoggedIn }">
-      <router-view v-slot="{ Component }" @login-success="syncUserSession">
+      <router-view v-slot="{ Component }">
         <transition name="page-fade" mode="out-in">
-          <component :is="Component" />
+          <component :is="Component" :key="$route.path" @login-success="syncUserSession" />
         </transition>
       </router-view>
     </main>
@@ -29,10 +36,12 @@
 </template>
 
 <script setup>
+import AdminSidebar from './components/admin/Sidebar.vue'
+import TeacherSidebar from './components/teacher/Sidebar.vue'
+import StudentSidebar from './components/student/Sidebar.vue'
 import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
 import { useRouter } from 'vue-router'
-import StudentSidebar from './components/student/Sidebar.vue'
-import TeacherSidebar from './components/teacher/Sidebar.vue'
+
 
 const router = useRouter()
 const isLoggedIn = ref(false)
@@ -159,4 +168,20 @@ body {
 /* Qo'shimcha qatorlar kod hajmini to'liq saqlash uchun */
 .footer-placeholder { padding: 20px; font-size: 10px; color: #333; }
 .transition-wrapper { transition: all 0.3s ease; }
+
+/* Sahifalar orasidagi chiroyli silliq o'tish effektlari */
+.page-fade-enter-active,
+.page-fade-leave-active {
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.page-fade-enter-from {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.page-fade-leave-to {
+  opacity: 0;
+  transform: translateY(-8px);
+}
 </style>

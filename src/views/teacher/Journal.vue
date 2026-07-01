@@ -154,10 +154,10 @@
         </div>
       </div>
     </footer>
+    <div v-if="showNotification" class="toast-notification">
+      ✅ Ma'lumot muvaffaqiyatli saqlandi!
+    </div>
   </div>
-  <div v-if="showNotification" class="toast-notification">
-  ✅ Ma'lumot muvaffaqiyatli saqlandi!
-</div>
 </template>
 
 <script setup>
@@ -189,6 +189,7 @@ const studentsDataset = ref([
 const studentFilterTerm = ref('')
 const activeSortingCriterion = ref('default')
 const unsavedChangesTracker = ref([])
+const showNotification = ref(false)
 
 const markRowAsModified = (studentId) => {
   if (!unsavedChangesTracker.value.includes(studentId)) {
@@ -220,11 +221,9 @@ const processedStudentsDataset = computed(() => {
 
 const persistSingleStudentScores = (student) => {
   unsavedChangesTracker.value = unsavedChangesTracker.value.filter(id => id !== student.id)
- // ... (yuqoridagi qismlar o'zgarishsiz)
-  
-  // alert() o'chirildi. 
-  // Foydalanuvchi pastdagi "Saqlanmagan qatorlar" hisoblagichi kamayganini ko'radi.
-  console.log(`O'quvchi ${student.fullname} ma'lumotlari muvaffaqiyatli saqlandi.`);
+  showNotification.value = true
+  setTimeout(() => { showNotification.value = false }, 2000)
+  console.log(`O'quvchi ${student.fullname} ma'lumotlari muvaffaqiyatli saqlandi.`)
 }
 
 const triggerExcelExportSimulation = () => {

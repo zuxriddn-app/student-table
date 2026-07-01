@@ -13,22 +13,6 @@
         <p>Yagona xavfsiz avtorizatsiya boshqaruv markazi</p>
       </header>
 
-      <div class="tab-switcher-container">
-        <button 
-          type="button" 
-          :class="{ selected: activeRoleTab === 'student' }" 
-          @click="changeRoleContext('student')"
-        >
-          👨‍🎓 O'quvchi Portali
-        </button>
-        <button 
-          type="button" 
-          :class="{ selected: activeRoleTab === 'teacher' }" 
-          @click="changeRoleContext('teacher')"
-        >
-          👩‍🏫 Ustozlar Markazi
-        </button>
-      </div>
 
       <form @submit.prevent="processAuthentication" class="interactive-form">
         
@@ -120,16 +104,16 @@
   </div>
 </template>
 
-```vue
 <script setup>
 import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import axios from 'axios'
 
+const LOCAL_REGISTERED_USERS_KEY = 'local_registered_users'
 const emit = defineEmits(['login-success'])
 const router = useRouter()
 
-const activeRoleTab = ref('student')
+
 const formLogin = ref('')
 const formPassword = ref('')
 const isPasswordVisible = ref(false)
@@ -149,12 +133,7 @@ const generateFreshCaptcha = () => {
   captchaNum2.value = Math.floor(Math.random() * 10) + 1
 }
 
-const changeRoleContext = (role) => {
-  activeRoleTab.value = role
-  authGlobalError.value = ''
-  formLogin.value = ''
-  formPassword.value = ''
-}
+
 
 const validateLoginInputField = () => {
   if (formLogin.value.trim().length > 0 && formLogin.value.trim().length < 4) {
@@ -197,11 +176,20 @@ const processAuthentication = async () => {
   authLoading.value = true
 
   try {
-    const response = await axios.get(
-      'https://6a2f8b22c9776ca6c0c5d4d9.mockapi.io/users/user'
-    )
+    const localUsers = JSON.parse(localStorage.getItem(LOCAL_REGISTERED_USERS_KEY) || '[]')
 
-    const user = response.data.find(
+    let serverUsers = []
+    try {
+      const response = await axios.get(
+        'https://6a2f8b22c9776ca6c0c5d4d9.mockapi.io/users'
+      )
+      serverUsers = response.data
+    } catch (innerError) {
+      console.warn('Remote user lookup failed, using local users fallback.', innerError)
+    }
+
+    const combinedUsers = [...serverUsers, ...localUsers]
+    const user = combinedUsers.find(
       (item) =>
         item.login === formLogin.value &&
         item.password === formPassword.value
@@ -213,10 +201,11 @@ const processAuthentication = async () => {
       return
     }
 
+    const userRoleValue = user.role || 'student'
     localStorage.setItem('user_login', user.login)
     localStorage.setItem('user_data', JSON.stringify(user))
     localStorage.setItem('kundalik_token', `token_${user.id}`)
-    localStorage.setItem('user_role', activeRoleTab.value)
+    localStorage.setItem('user_role', userRoleValue)
     localStorage.setItem('session_start', Date.now().toString())
 
     if (rememberMeCheckbox.value) {
@@ -224,7 +213,15 @@ const processAuthentication = async () => {
     }
 
     emit('login-success')
-    router.push('/')
+   if (userRoleValue === 'admin') {
+  router.push('/admin')
+} 
+else if (userRoleValue === 'teacher') {
+  router.push('/')
+} 
+else {
+  router.push('/')
+}
   } catch (error) {
     console.error(error)
     authGlobalError.value = "Server bilan bog'lanib bo'lmadi."
